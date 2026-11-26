@@ -1,0 +1,466 @@
+<StackPanel
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+<StackPanel.Resources>
+
+    <Style TargetType="local:MyButton" x:Key="WebSites">
+        <Setter Property="Margin" Value="5,0,0,5" />
+        <Setter Property="Padding" Value="7,0,7,0" />
+        <Setter Property="Height" Value="35" />
+        <Setter Property="Width" Value="90" />
+        <Setter Property="EventType" Value="打开网页" />
+    </Style>
+    <Style TargetType="local:MyButton" x:Key="AboutOl">
+        <Setter Property="Margin" Value="5,10,5,8" />
+        <Setter Property="Height" Value="35" />
+        <Setter Property="EventType" Value="打开网页" />
+    </Style>
+    <Style TargetType="TextBlock" x:Key="AlertText">
+        <Setter Property="FontWeight" Value="ExtraBold" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="Margin" Value="50,13,0,0" />
+    </Style>
+
+    <Style TargetType="Path" x:Key="AnimatedPathStyle">
+        <Setter Property="Fill" Value="{DynamicResource ColorBrush4}" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Fill" Value="{DynamicResource ColorBrush2}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="RoundedGroupBoxStyle" TargetType="{x:Type GroupBox}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type GroupBox}">
+                    <Border CornerRadius="10" BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        Background="{TemplateBinding Background}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <!-- 标题栏 -->
+                            <Border Grid.Row="0" BorderThickness="1,1,1,0"
+                                Background="{TemplateBinding BorderBrush}" CornerRadius="10,10,0,0"
+                                Height="30">
+                                <!-- 设置标题栏的字体 -->
+                                <Label Content="{TemplateBinding Header}" Padding="3"
+                                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                                    Foreground="White"
+                                    FontFamily="YouYuan" FontSize="14" />
+                            </Border>
+                            <!-- 内容 -->
+                            <ContentPresenter Grid.Row="1" Margin="{TemplateBinding Padding}" />
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+    <ControlTemplate TargetType="ContentControl" x:Key="Separator">
+        <Grid Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*" />
+                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="1*" />
+            </Grid.ColumnDefinitions>
+            <Line X1="0" X2="100" Stroke="{DynamicResource ColorBrush5}" StrokeThickness="1.5"
+                HorizontalAlignment="Center" Stretch="Fill" Grid.Column="0" />
+            <TextBlock Text="{TemplateBinding Content}" HorizontalAlignment="Center" FontSize="14"
+                Foreground="{DynamicResource ColorBrush5}" Grid.Column="1"
+                VerticalAlignment="Center" />
+            <Line X1="0" X2="100" Stroke="{DynamicResource ColorBrush5}" StrokeThickness="1.5"
+                HorizontalAlignment="Center" Stretch="Fill" Grid.Column="2" />
+        </Grid>
+    </ControlTemplate>
+</StackPanel.Resources>
+<local:MyButton Height="35" ColorType="Highlight" Text="打开 LittleSkin 皮肤站"
+    EventType="打开网页" EventData="https://littleskin.cn/" />
+<local:MyCard Title="快捷工具⛏" CanSwap="True" Margin="0,20,0,20" IsSwapped="True">
+    <StackPanel>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="11*" />
+                <ColumnDefinition Width="30*" />
+            </Grid.ColumnDefinitions>
+            <!-- 左侧百宝箱 GroupBox -->
+            <GroupBox Margin="12,40,10,10" Foreground="#000000"
+                Style="{StaticResource RoundedGroupBoxStyle}"
+                BorderBrush="{DynamicResource ColorBrush3}">
+                <!-- 卡片头部的图片 + 文字 -->
+                <GroupBox.Header>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <local:MyImage Source="http://image.hhhhhy.kim/45/Chest.png" Margin="0,0,0,-2"
+                            Height="20" />
+                        <TextBlock Text="百宝箱" Padding="3,2,0,0" FontFamily="YouYuan"
+                            FontWeight="Bold" FontSize="14" Foreground="White" />
+                    </StackPanel>
+                </GroupBox.Header>
+                <StackPanel>
+                    <local:MyButton Margin="12,10,12,10" Height="35"
+                        ColorType="Highlight"
+                        Text="今日人品" EventType="今日人品" />
+                    <local:MyButton Margin="12,10,12,10" Height="35"
+                        ToolTip="清理 PCL 的缓存与 MC 的日志、崩溃报告等垃圾文件"
+                        Text="清理垃圾" EventType="清理垃圾" />
+                    <local:MyButton Margin="12,10,12,10" Height="35"
+                        ColorType="Red" ToolTip="点下有惊喜呦"
+                        Text="千万别点" EventType="打开网页"
+                        EventData="https://www.bilibili.com/video/BV1GJ411x7h7/" />
+                </StackPanel>
+            </GroupBox>
+
+            <!-- 右侧相关资源 GroupBox -->
+            <GroupBox Grid.Column="1" Margin="0,40,12,10"
+                Style="{StaticResource RoundedGroupBoxStyle}"
+                BorderBrush="{DynamicResource ColorBrush3}">
+                <GroupBox.Header>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <local:MyImage Source="pack://application:,,,/images/Blocks/CommandBlock.png"
+                            Margin="0,0,0,-2"
+                            Height="20" />
+                        <TextBlock Text="相关资源" Padding="3,2,0,0" FontFamily="YouYuan"
+                            FontWeight="Bold" FontSize="14" Foreground="White" />
+                    </StackPanel>
+                </GroupBox.Header>
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <!-- 左 -->
+                        <StackPanel Orientation="Vertical" Grid.Column="0" Margin="4,-5,2,0">
+                            <local:MyButton Margin="0,20,0,10" Height="35"
+                                ColorType="Highlight"
+                                Text="打开记事本" EventType="打开文件" EventData="notepad.exe" />
+                            <local:MyButton Margin="0,10,0,10" Height="35"
+                                Text="打开 PCL 日志" EventType="打开文件" EventData="Log1.txt"
+                                ToolTip="PCL2 的日志文件就在 PCL 文件夹内，且名为 Log1.txt" />
+                            <local:MyButton Margin="0,10,0,8" Height="35"
+                                ColorType="Highlight"
+                                Text="定位启动脚本" EventType="打开文件"
+                                EventData="explorer.exe|/select,LatestLaunch.bat"
+                                ToolTip="PCL2 会将上一次启动 MC 的脚本保存在 PCL 文件夹内，且名为 LatestLaunch.bat。&#xA;点击按钮会打开文件管理器，并且借助参数要求它选中这个文件。" />
+                        </StackPanel>
+
+                        <!-- 中 -->
+                        <StackPanel Orientation="Vertical" Grid.Column="1" Margin="2,0,2,0">
+                            <local:MyImage Height="55" Margin="0,15,0,0"
+                                Source="https://mfn233.github.io/PCL-Mainpage-ChiLing/src/intothenether.png" />
+                            <local:MyButton Margin="0,0,0,10" Height="35"
+                                Text="个性化设置" EventType="切换页面" EventData="3|1"
+                                ToolTip="点击切换到个性化界面" />
+                            <local:MyButton Margin="0,10,0,10" Height="35"
+                                ColorType="Highlight"
+                                Text="JAVA8 下载" EventType="打开网页"
+                                EventData="https://www.java.com/en/download/manual.jsp"
+                                ToolTip="打开浏览器并跳转到 JRE8 的下载界面" />
+                            <local:MyButton Margin="0,10,0,10" Height="35"
+                                Text="JDK17 下载" EventType="打开网页"
+                                EventData="https://www.oracle.com/cn/java/technologies/downloads/#java17"
+                                ToolTip="1.19 以后版本开始要求使用 JDK17" />
+                        </StackPanel>
+
+                        <!-- 右 -->
+                        <StackPanel Orientation="Vertical" Grid.Column="2" Margin="2,-5,4,0">
+                            <local:MyButton Margin="0,20,0,10" Height="35"
+                                ColorType="Highlight"
+                                Text="JDK21 下载" EventType="打开网页"
+                                EventData="https://www.oracle.com/cn/java/technologies/downloads/#java21"
+                                ToolTip="24w14a 以后版本开始要求使用 JDK21" />
+                            <local:MyButton Margin="0,10,0,10" Height="35"
+                                Text="IBM Java 下载" EventType="打开网页"
+                                EventData="https://developer.ibm.com/languages/java/semeru-runtimes/downloads/"
+                                ToolTip="降低内存占用的修复版 Java，但兼容性不好。" />
+                            <local:MyButton Margin="0,10,0,0" Height="35"
+                                ColorType="Highlight"
+                                Text="Zulu 下载" EventType="打开网页"
+                                EventData="https://www.azul.com/downloads/?package=jdk#zulu"
+                                ToolTip="高性能的 JDK，知名 MC 客户端 Lunar Client 使用的 Java。" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </GroupBox>
+        </Grid>
+        <ContentControl Content="常用指令📋" Template="{StaticResource Separator}" Margin="12,10,12,0" />
+        <StackPanel Margin="0,0,0,4">
+            <local:MyHint Theme="Yellow" Margin="12,0,12,10"
+                Text="点击按钮即可把指令复制到剪贴板，进入游戏后粘贴到聊天栏执行（需要开启作弊）。" />
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*" />
+                    <ColumnDefinition Width="1*" />
+                    <ColumnDefinition Width="1*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <local:MyButton Grid.Row="0" Grid.Column="0" Margin="12,0,6,10" Height="35"
+                    ColorType="Highlight" Text="死亡不掉落" EventType="复制文本"
+                    EventData="/gamerule keepInventory true"
+                    ToolTip="死亡后保留物品栏与经验，生存党必备。" />
+                <local:MyButton Grid.Row="0" Grid.Column="1" Margin="6,0,6,10" Height="35"
+                    Text="调到白天" EventType="复制文本"
+                    EventData="/time set day"
+                    ToolTip="把时间直接设置为白天。" />
+                <local:MyButton Grid.Row="0" Grid.Column="2" Margin="6,0,12,10" Height="35"
+                    Text="天气放晴" EventType="复制文本"
+                    EventData="/weather clear"
+                    ToolTip="清除下雨或雷暴天气。" />
+                <local:MyButton Grid.Row="1" Grid.Column="0" Margin="12,0,6,0" Height="35"
+                    Text="获得夜视" EventType="复制文本"
+                    EventData="/effect give @s minecraft:night_vision 600 1"
+                    ToolTip="给自己 10 分钟的夜视效果。" />
+                <local:MyButton Grid.Row="1" Grid.Column="1" Margin="6,0,6,0" Height="35"
+                    Text="清理掉落物" EventType="复制文本"
+                    EventData="/kill @e[type=item]"
+                    ToolTip="清理地面上所有掉落物，服务器卡顿时很有用。" />
+                <local:MyButton Grid.Row="1" Grid.Column="2" Margin="6,0,12,0" Height="35"
+                    ColorType="Highlight" Text="停止时间流动" EventType="复制文本"
+                    EventData="/gamerule doDaylightCycle false"
+                    ToolTip="把时间固定在当前时刻，配合“调到白天”使用效果更佳。" />
+            </Grid>
+        </StackPanel>
+    </StackPanel>
+</local:MyCard>
+
+<!-- 实用工具：内存优化 + 日志 + 任意文件下载器 -->
+<local:MyCard Title="实用工具🧰" CanSwap="True" Margin="0,0,0,20" IsSwapped="False">
+    <StackPanel Margin="0,40,0,4">
+        <local:MyHint Theme="Blue" Margin="12,0,12,10"
+            Text="内存优化会尽量释放 PCL CE 与 Minecraft 占用的物理内存；下载器则调用启动器的多线程下载引擎。" />
+        <Grid Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*" />
+                <ColumnDefinition Width="1*" />
+            </Grid.ColumnDefinitions>
+            <local:MyButton Grid.Column="1" Margin="6,0,12,0" Height="35"
+                Text="打开 PCL 日志" EventType="打开文件" EventData="Log1.txt"
+                ToolTip="日志就在 PCL 文件夹内，名为 Log1.txt，反馈问题时请附上它。" />
+        </Grid>
+        <Grid Margin="12,0,12,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*" />
+                <ColumnDefinition Width="1.2*" />
+            </Grid.ColumnDefinitions>
+            <local:MyTextBox Grid.Column="0" Name="DownloadUrl" Height="35"
+                HintText="粘贴下载链接，例如 https://example.com/file.zip" />
+            <local:MyButton Grid.Column="1" Margin="8,0,0,0" Height="35"
+                ColorType="Highlight" Text="开始下载" EventType="下载文件"
+                EventData="{Binding ElementName=DownloadUrl, Path=Text}"
+                ToolTip="链接必须以 http:// 或 https:// 开头；部分网站（如百度网盘）会拒绝下载。" />
+        </Grid>
+    </StackPanel>
+</local:MyCard>
+
+<local:MyCard Title="资源网站🌏" CanSwap="True" Margin="0,0,0,20" IsSwapped="True">
+    <StackPanel>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40" />
+                <RowDefinition Height="10*" />
+                <RowDefinition Height="10*" />
+                <RowDefinition Height="18" />
+                <RowDefinition Height="10*" />
+                <RowDefinition Height="10*" />
+                <RowDefinition Height="18" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="10*" />
+                <ColumnDefinition Width="10*" />
+                <ColumnDefinition Width="10*" />
+                <ColumnDefinition Width="10*" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Row="1" Grid.Column="0">
+                <local:MyImage Height="50" Margin="5,0,5,0"
+                    Source="https://bbsmc.net/favicon-light.ico"
+                    HorizontalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="1">
+                <local:MyImage Height="50" Margin="5,0,5,0" Source="https://mfn233.github.io/PCL-Mainpage-ChiLing/src/logo_mcmodcn.gif"
+                    HorizontalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="2">
+                <local:MyImage Height="50" Margin="5,0,5,0" Source="https://mfn233.github.io/PCL-Mainpage-ChiLing/src/logo_klpbbs.png"
+                    HorizontalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="3">
+                <local:MyImage Height="50" Margin="5,0,5,0"
+                    Source="https://mfn233.github.io/PCL-Mainpage-ChiLing/src/logo_planetminecraft.png"
+                    HorizontalAlignment="Center" />
+            </StackPanel>
+            <!-- ↑↑第一行图片↑↑ -->
+
+            <!-- ↓↓第二行图片↓↓ -->
+            <StackPanel Grid.Row="4" Grid.Column="0">
+                <local:MyImage Height="45" Margin="5,0,5,0" Source="https://mfn233.github.io/PCL-Mainpage-ChiLing/src/logo_mctools.png"
+                    HorizontalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Grid.Row="4" Grid.Column="1">
+                <local:MyImage Height="25" Margin="5,0,5,0" Source="https://mfn233.github.io/PCL-Mainpage-ChiLing/src/logo_chunkbase.png"
+                    HorizontalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Grid.Row="4" Grid.Column="2">
+                <local:MyImage Height="30" Margin="5,0,5,0"
+                    Source="https://mfn233.github.io/PCL-Mainpage-ChiLing/src/logo_curseforge.png"
+                    HorizontalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Grid.Row="4" Grid.Column="3">
+                <local:MyImage Height="35" Margin="5,0,5,0"
+                    Source="https://mfn233.github.io/PCL-Mainpage-ChiLing/src/logo_modrinth.png"
+                    HorizontalAlignment="Center" />
+            </StackPanel>
+
+            <!-- 分-=-=-=-=-=-割-=-=-=-=-=-线 (上图片,下按钮)  -->
+
+            <StackPanel Grid.Row="2" Grid.Column="0">
+                <local:MyButton Margin="5,10,5,0" Height="35" ColorType="Highlight"
+                    Text="打开 BBSMC" EventType="打开网页"
+                    EventData="https://bbsmc.net/"
+                    ToolTip="BBSMC 我的世界资源社区&#xA;模组、整合包、光影、资源包都能找到" />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="1">
+                <local:MyButton Margin="5,10,5,0" Height="35"
+                    Text="打开 MC百科" EventType="打开网页"
+                    EventData="https://www.mcmod.cn/"
+                    ToolTip="MC百科,最大的Minecraft中文Mod百科." />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="2">
+                <local:MyButton Margin="5,10,5,0" Height="35"
+                    Text="打开 苦力怕论坛" EventType="打开网页"
+                    EventData="https://klpbbs.com/"
+                    ToolTip="klpbbs 苦力怕论坛,拥有大量基岩版搬运、汉化资源." />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="3">
+                <local:MyButton Margin="5,10,5,0" Height="35"
+                    Text="打开 PlanetMC" EventType="打开网页"
+                    EventData="https://www.planetminecraft.com/"
+                    ToolTip="拥有大量社区资源,能够找到许多奇奇怪怪的Mod,皮肤,数据包等" />
+            </StackPanel>
+            <!-- ↑↑第一行按钮↑↑ -->
+
+            <!-- ↓↓第二行按钮↓↓ -->
+            <StackPanel Grid.Row="5" Grid.Column="0">
+                <local:MyButton Margin="5,5,5,0" Height="35"
+                    Text="打开 MC Tools" EventType="打开网页"
+                    EventData="https://minecraft.tools/en/"
+                    ToolTip="实用网站,可惜没有中文&#xA;可以自定义超多东西" />
+            </StackPanel>
+            <StackPanel Grid.Row="5" Grid.Column="1">
+                <local:MyButton Margin="5,5,5,0" Height="35"
+                    Text="打开 Chunkbase" EventType="打开网页"
+                    EventData="https://www.chunkbase.com/apps/"
+                    ToolTip="能够查询关于种子的各种信息,群系分布、史莱姆区块等" />
+            </StackPanel>
+            <StackPanel Grid.Row="5" Grid.Column="2">
+                <local:MyButton Margin="5,5,5,0" Height="35"
+                    Text="打开 Curseforge" EventType="打开网页"
+                    EventData="https://www.curseforge.com/minecraft/"
+                    ToolTip="老牌国际资源站,拥有全球最多的资源,许多作者在此发布自己的作品" />
+            </StackPanel>
+            <StackPanel Grid.Row="5" Grid.Column="3">
+                <local:MyButton Margin="5,5,5,0" Height="35"
+                    Text="打开 Modrinth" EventType="打开网页"
+                    EventData="https://modrinth.com/"
+                    ToolTip="新兴的资源站,许多作者从CF转来此发展,推荐使用此站" />
+            </StackPanel>
+
+
+        </Grid>
+    </StackPanel>
+</local:MyCard>
+
+<!-- 小贴士：PCL CE 已移除回声洞，因此这里不使用回声洞标记，只保留 {time} -->
+<local:MyCard Title="小贴士💡" CanSwap="True" Margin="0,0,0,20" IsSwapped="False">
+    <StackPanel Margin="0,40,0,10">
+        <TextBlock Margin="12,0,12,7" FontSize="13" TextWrapping="Wrap"
+            Foreground="{DynamicResource ColorBrush2}"
+            Text="按 F12 可以暂时重新显示被隐藏的设置页面与功能。" />
+        <TextBlock Margin="12,0,12,7" FontSize="13" TextWrapping="Wrap"
+            Foreground="{DynamicResource ColorBrush2}"
+            Text="游戏崩溃时请发送日志（Log1.txt），只发截图很难定位问题。" />
+        <TextBlock Margin="12,0,12,7" FontSize="13" TextWrapping="Wrap"
+            Foreground="{DynamicResource ColorBrush2}"
+            Text="非必要不要以管理员权限启动 PCL CE，否则拖拽文件等系统交互可能失效。" />
+        <TextBlock Margin="12,0,12,7" FontSize="13" TextWrapping="Wrap"
+            Foreground="{DynamicResource ColorBrush2}"
+            Text="把鼠标停在设置项的文字上，可以查看它的详细解释。" />
+        <TextBlock Margin="12,0,12,0" FontSize="12"
+            Foreground="{DynamicResource ColorBrush5}" Text="当前时间：{time}" />
+    </StackPanel>
+</local:MyCard>
+
+<local:MyCard CanSwap="True" Margin="0,0,0,20" IsSwapped="True" Title="Minecraft Wiki    |    其它功能">
+    <StackPanel Margin="0,0,0,4">
+        <Grid UseLayoutRounding="True">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="12*"></ColumnDefinition>
+                <ColumnDefinition Width="1*"></ColumnDefinition>
+                <ColumnDefinition Width="20*"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <GridSplitter Grid.Column="1" Width="5" Margin="0,50,0,-20" Opacity="0"
+                VerticalAlignment="Stretch" HorizontalAlignment="Center" />
+
+            <StackPanel Margin="12,40,12,15" Grid.Column="0">
+                <TextBlock HorizontalAlignment="Center" Text="Minecraft Wiki" FontSize="18" Margin="0,12,0,12"/>
+                <local:MyImage MaxHeight="165" Margin="0,0,0,12" VerticalAlignment="Bottom"
+                    Source="https://mfn233.github.io/PCL-Mainpage-ChiLing/src/logo_mcwiki.png" />
+                <local:MyButton Margin="0,0,0,18" Height="35" ColorType="Highlight"
+                    Text="打开 En Wiki" EventType="打开网页" EventData="https://minecraft.wiki"
+                    ToolTip="点击打开英文 Minecraft Wiki" />
+                <local:MyButton Margin="0,0,0,2" Height="35" ColorType="Highlight"
+                    Text="打开 中文 Wiki" EventType="打开网页" EventData="https://zh.minecraft.wiki/"
+                    ToolTip="点击打开中文 Minecraft Wiki" />
+            </StackPanel>
+
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10*"></RowDefinition>
+                    <RowDefinition Height="20*"></RowDefinition>
+                    <RowDefinition Height="5*"></RowDefinition>
+                </Grid.RowDefinitions>
+                <Line Y1="0" Y2="100" Stroke="{DynamicResource ColorBrush4}" Stretch="Fill"
+                    StrokeThickness="2" Grid.Row="1" />
+            </Grid>
+
+            <StackPanel Margin="0,40,12,15" Grid.Column="2">
+
+                <TextBlock HorizontalAlignment="Center" Text="其他功能" FontSize="18" Margin="0,12,0,12"/>
+
+                <local:MyButton Margin="12,10,12,0" Height="35" Padding="13,0,13,0"
+                    ColorType="Highlight"
+                    Text="打开 B 站" EventType="打开网页" EventData="https://www.bilibili.com/" />
+
+                <local:MyButton Margin="12,10,12,0" Height="35" Padding="13,0,13,0"
+                    ColorType="Red"
+                    Text="打开 oracle官网" EventType="打开网页" EventData="https://developer.oracle.com/zh/" />
+
+                <local:MyButton Margin="12,10,12,0" Height="35" Padding="13,0,13,0"
+                    Text="打开画图" EventType="打开文件" EventData="mspaint.exe" />
+
+                <local:MyButton Margin="12,10,12,0" Height="35" Padding="13,0,13,0"
+                    ColorType="Red"
+                    Text="复制召唤命令" EventType="复制文本"
+                    EventData="/execute as @a at @s run summon Creeper ~ ~2 ~"
+                    ToolTip="这条 Minecraft 命令会在每个玩家头顶召唤一只苦力怕！" />
+
+                <local:MyButton Margin="12,10,12,0" Height="35" Padding="13,0,13,0"
+                    Text="刷新主页" EventType="刷新主页" ToolTip="这通常用于联网更新主页时刷新信息，对本地文件没啥用" />
+            </StackPanel>
+        </Grid>
+    </StackPanel>
+</local:MyCard>
+
+</StackPanel>
